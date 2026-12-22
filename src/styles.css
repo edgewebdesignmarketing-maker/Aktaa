@@ -210,9 +210,28 @@ html:has(.menu[open]) {
   overflow: hidden;
 }
 
+/* Portrait in the hero: rises from the bottom edge, then the light around it fades in. */
+.rise {
+  animation: rise 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
+}
+.halo {
+  animation: halo 1.6s ease-out 1.3s backwards;
+}
+@keyframes rise {
+  from {
+    transform: translateY(102%);
+  }
+}
+@keyframes halo {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before {
     transition: none !important;
+    animation: none !important;
   }
 }

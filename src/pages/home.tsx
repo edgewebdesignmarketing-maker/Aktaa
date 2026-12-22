@@ -48,13 +48,23 @@ function Hero() {
             alt="Wartezimmer der Ordination mit Sesseln am Fenster, Wasserspender und Pflanzen"
             className="absolute inset-0 size-full object-cover object-top"
           />
-          <img
-            src="/images/dr-ghazwan-aktaa.webp"
-            width={550}
-            height={427}
-            alt={`${site.doctor}, Zahnarzt in 1040 Wien`}
-            className="absolute bottom-0 left-1/2 h-[52%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom max-sm:h-auto max-sm:w-[105%] xl:-left-[3%] xl:h-[47%] xl:translate-x-0"
-          />
+          <div className="rise absolute bottom-0 left-1/2 aspect-[550/427] h-[52%] -translate-x-1/2 max-sm:h-auto max-sm:w-[105%] xl:-left-[3%] xl:h-[47%] xl:translate-x-0">
+            {/* 850 x 577 around the 550 x 427 portrait: 150 units of light left, right and above. */}
+            <img
+              src="/images/halo.webp"
+              width={425}
+              height={288}
+              alt=""
+              className="halo absolute bottom-0 left-[-27.27%] h-[135.13%] w-[154.55%] max-w-none"
+            />
+            <img
+              src="/images/dr-ghazwan-aktaa.webp"
+              width={550}
+              height={427}
+              alt={`${site.doctor}, Zahnarzt in 1040 Wien`}
+              className="relative block size-full"
+            />
+          </div>
           <CallButton className="absolute top-5 right-5 hidden lg:inline-flex" />
           <div className="absolute right-5 bottom-5 hidden xl:block">
             <AddressCard />
