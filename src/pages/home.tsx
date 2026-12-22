@@ -1,3 +1,4 @@
+import { MapsPin } from "@/components/maps-pin";
 import { GoogleRating } from "@/components/google-rating";
 import { CallButton, Hours, LogoLink, Menu } from "@/components/layout";
 import { ServiceCard } from "@/components/service-card";
@@ -73,13 +74,16 @@ function Hero() {
 function AddressCard() {
   return (
     <GlowCard>
-      <a href={directionsUrl} target="_blank" rel="noreferrer" className="block rounded px-6 py-5">
-        <span className="block text-lg leading-snug font-semibold">
-          {site.street}
-          <br />
-          {site.postalCode} {site.city}
+      <a href={directionsUrl} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-4 rounded px-5 py-4">
+        <span>
+          <span className="block leading-snug font-semibold whitespace-nowrap">
+            {site.street}
+            <br />
+            {site.postalCode} {site.city}
+          </span>
+          <span className="link mt-2 block w-fit">Route in Google Maps</span>
         </span>
-        <span className="link mt-2 block">Route in Google Maps</span>
+        <MapsPin className="h-12 w-auto shrink-0" />
       </a>
     </GlowCard>
   );
