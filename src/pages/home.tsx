@@ -49,14 +49,8 @@ function Hero() {
             className="absolute inset-0 size-full object-cover object-top"
           />
           <div className="rise absolute bottom-0 left-1/2 aspect-[550/427] h-[52%] -translate-x-1/2 max-sm:h-auto max-sm:w-[105%] xl:-left-[3%] xl:h-[47%] xl:translate-x-0">
-            {/* 850 x 577 around the 550 x 427 portrait: 150 units of light left, right and above. */}
-            <img
-              src="/images/halo.webp"
-              width={425}
-              height={288}
-              alt=""
-              className="halo absolute bottom-0 left-[-27.27%] h-[135.13%] w-[154.55%] max-w-none"
-            />
+            {/* Moving green light, cut to 150 units around the 550 x 427 portrait by halo.webp. */}
+            <div aria-hidden="true" className="halo absolute bottom-0 left-[-27.27%] h-[135.13%] w-[154.55%]" />
             <img
               src="/images/dr-ghazwan-aktaa.webp"
               width={550}
