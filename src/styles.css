@@ -8,10 +8,9 @@
   --color-cream: #f6f2ec;
   --color-teal: #5c7a72;
   --color-ink: #2b2927;
-  /* Shades of the headline green for the light behind the portrait. */
-  --color-glow-light: #a3c4b8;
-  --color-glow-mid: #54857a;
-  --color-glow-deep: #2a4a42;
+  /* Light behind the portrait: star yellow to warm white. */
+  --color-glow-light: #fffaeb;
+  --color-glow-mid: #ffe08a;
   --color-coral: #c87d64;
   --color-coral-bright: #ec9d84;
   --color-muted: #665f58;
@@ -214,7 +213,7 @@ html:has(.menu[open]) {
   overflow: hidden;
 }
 
-/* Portrait in the hero: rises from the bottom edge, then green light fades in and keeps circling. */
+/* Portrait in the hero: rises from the bottom edge, then yellow light fades in and keeps circling. */
 .rise {
   animation: rise 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
 }
@@ -237,25 +236,19 @@ html:has(.menu[open]) {
   }
   &::before {
     background: conic-gradient(
-      var(--color-glow-deep),
-      var(--color-teal) 12%,
-      var(--color-glow-light) 24%,
-      var(--color-glow-mid) 36%,
-      var(--color-glow-deep) 52%,
-      var(--color-glow-mid) 66%,
-      var(--color-glow-light) 76%,
-      var(--color-teal) 88%,
-      var(--color-glow-deep)
+      var(--color-star),
+      var(--color-glow-mid) 10%,
+      var(--color-glow-light) 22% 36%,
+      var(--color-glow-mid) 46%,
+      var(--color-star) 54%,
+      var(--color-glow-mid) 64%,
+      var(--color-glow-light) 74% 88%,
+      var(--color-glow-mid) 95%,
+      var(--color-star)
     );
   }
   &::after {
-    background: conic-gradient(
-      transparent,
-      rgb(205 228 218 / 0.55) 10%,
-      transparent 24% 55%,
-      rgb(34 62 54 / 0.55) 72%,
-      transparent 90%
-    );
+    background: conic-gradient(transparent, rgb(255 250 235 / 0.8) 12%, transparent 26%);
     animation-duration: 17s;
     animation-direction: reverse;
   }
