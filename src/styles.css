@@ -8,9 +8,6 @@
   --color-cream: #f6f2ec;
   --color-teal: #5c7a72;
   --color-ink: #2b2927;
-  /* Light behind the portrait: star yellow to warm white. */
-  --color-glow-light: #fffaeb;
-  --color-glow-mid: #ffe08a;
   --color-coral: #c87d64;
   --color-coral-bright: #ec9d84;
   --color-muted: #665f58;
@@ -213,62 +210,15 @@ html:has(.menu[open]) {
   overflow: hidden;
 }
 
-/* Portrait in the hero: rises from the bottom edge, then yellow light fades in and keeps circling. */
+/* Portrait in the hero: rises from the bottom edge. */
 .rise {
   animation: rise 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
-}
-.halo {
-  overflow: hidden;
-  mask: url("/images/halo.webp") center / 100% 100% no-repeat;
-  animation: halo 1.6s ease-out 1.1s backwards;
-  /* Both layers turn around the head, in opposite directions and at different speeds. */
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    top: 57%;
-    left: 46.7%;
-    width: 170%;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    border-radius: 50%;
-    animation: circle 11s linear infinite;
-  }
-  &::before {
-    background: conic-gradient(
-      var(--color-star),
-      var(--color-glow-mid) 10%,
-      var(--color-glow-light) 22% 36%,
-      var(--color-glow-mid) 46%,
-      var(--color-star) 54%,
-      var(--color-glow-mid) 64%,
-      var(--color-glow-light) 74% 88%,
-      var(--color-glow-mid) 95%,
-      var(--color-star)
-    );
-  }
-  &::after {
-    background: conic-gradient(transparent, rgb(255 250 235 / 0.8) 12%, transparent 26%);
-    animation-duration: 17s;
-    animation-direction: reverse;
-  }
-}
-@keyframes circle {
-  to {
-    transform: rotate(1turn);
-  }
 }
 @keyframes rise {
   from {
     transform: translateY(102%);
   }
 }
-@keyframes halo {
-  from {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before {

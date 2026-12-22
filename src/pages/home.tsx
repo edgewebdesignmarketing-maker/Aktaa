@@ -49,14 +49,12 @@ function Hero() {
             className="absolute inset-0 size-full object-cover object-top"
           />
           <div className="rise absolute bottom-0 left-1/2 aspect-[550/427] h-[52%] -translate-x-1/2 max-sm:h-auto max-sm:w-[105%] xl:-left-[3%] xl:h-[47%] xl:translate-x-0">
-            {/* Moving yellow light, cut to the outline of the portrait by halo.webp. */}
-            <div aria-hidden="true" className="halo absolute bottom-0 left-[-27.27%] h-[135.13%] w-[154.55%]" />
             <img
               src="/images/dr-ghazwan-aktaa.webp"
               width={550}
               height={427}
               alt={`${site.doctor}, Zahnarzt in 1040 Wien`}
-              className="relative block size-full"
+              className="block size-full drop-shadow-[0_0_5px_rgb(255_244_214/0.45)]"
             />
           </div>
           <CallButton className="absolute top-5 right-5 hidden lg:inline-flex" />
