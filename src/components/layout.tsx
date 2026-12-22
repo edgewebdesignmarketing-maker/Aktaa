@@ -71,13 +71,13 @@ function Footer() {
   return (
     <footer className="on-dark bg-ink pb-20 text-white lg:pb-0">
       <div className="page py-12 lg:px-10 lg:py-24">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
+        <a href="/kontakt" className="footer-cta block py-2 text-[clamp(2.375rem,9.4vw,9rem)] leading-[1.05] font-semibold tracking-[-0.045em] whitespace-nowrap">
+          Termin <span className="accent">vereinbaren</span>
+        </a>
+        <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:mt-24 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div>
             <Logo onDark />
-            <p className="mt-8 text-h2 leading-[1.08] font-semibold tracking-[-0.035em]">
-              Termin <span className="accent">vereinbaren</span>
-            </p>
-            <a href={site.phoneHref} className="link mt-4 inline-flex min-h-14 items-center text-2xl font-semibold">
+            <a href={site.phoneHref} className="link mt-6 inline-flex min-h-14 items-center text-2xl font-semibold">
               {site.phone}
             </a>
           </div>

@@ -1,12 +1,14 @@
+import { type CSSProperties, useState } from "react";
 import { MapsPin } from "@/components/maps-pin";
 import { GoogleRating } from "@/components/google-rating";
 import { CallButton, Hours, LogoLink, Menu } from "@/components/layout";
-import { ServiceCard } from "@/components/service-card";
-import { CtaLink } from "@/components/ui/cta";
+import { Arrow, CtaLink } from "@/components/ui/cta";
+import { ImageCompare } from "@/components/ui/image-compare";
 import { ShimmeringText } from "@/components/ui/shimmering-text";
 import { GlowCard } from "@/components/ui/spotlight-card";
-import { services } from "@/content";
-import { directionsUrl, site } from "@/site";
+import { comparisons, serviceGroups, services, visitSteps } from "@/content";
+import { cn } from "@/lib/utils";
+import { directionsUrl, profileUrl, site } from "@/site";
 
 /** Below lg the column wrappers dissolve, so photo and button can sit right under the headline. */
 function Hero() {
@@ -92,63 +94,228 @@ function AddressCard() {
   );
 }
 
+/** The sentence fills in word by word while it scrolls through the screen. */
+function Statement() {
+  const words =
+    "Eine Ordination im 4. Bezirk für Ihre Zähne: von der ersten Kontrolle über die Zahnspange bis zur Brücke.".split(" ");
+  return (
+    <section aria-label="Über die Ordination" className="page py-24 lg:px-10 lg:py-48">
+      <p className="statement max-w-[18em] text-statement leading-[1.12] font-semibold tracking-[-0.035em]">
+        {words.map((word, i) => (
+          <span key={i} style={{ "--at": i / words.length } as CSSProperties}>
+            {word}{" "}
+          </span>
+        ))}
+      </p>
+    </section>
+  );
+}
+
+/** Full-screen panels that slide over each other on large screens. */
 function Services() {
   return (
-    <section aria-labelledby="leistungen" className="page py-16 lg:px-10 lg:py-32">
-      <h2 id="leistungen" className="max-w-[14em] text-h2 text-balance">
-        Zahnbehandlungen in <span className="accent text-teal">1040 Wien</span>
+    <section aria-labelledby="leistungen" className="on-dark bg-ink text-white">
+      <h2 id="leistungen" className="sr-only">
+        Zahnbehandlungen in 1040 Wien
       </h2>
-      <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-5 lg:mt-16 lg:grid-cols-3">
-        {services
-          .filter((service) => service.onHome)
-          .map((service) => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
+      {serviceGroups.map((group, i) => {
+        const words = group.title.split(" ");
+        return (
+          <article key={group.title} className={cn("service-panel", i % 2 ? "bg-ink" : "bg-deep")}>
+            <div className="overflow-hidden lg:absolute lg:inset-y-0 lg:left-0 lg:w-1/2">
+              <img
+                src={group.image}
+                alt=""
+                width={1024}
+                height={1536}
+                loading="lazy"
+                className="drift aspect-[5/4] w-full object-cover object-[50%_12%] lg:aspect-auto lg:h-[116%] lg:object-center"
+              />
+            </div>
+            <div className="page relative flex flex-col gap-8 py-10 lg:min-h-svh lg:justify-between lg:px-10 lg:py-16">
+              <ul className="order-2 lg:order-none lg:ml-auto lg:w-[calc(50%-40px)]">
+                {group.services.map((service) => (
+                  <li key={service.id} className="reveal border-b border-white/25">
+                    <a href={`/leistungen#${service.id}`} className="row-link flex min-h-16 items-center justify-between gap-6 py-4">
+                      <span>
+                        <span className="block text-xl font-semibold lg:text-2xl lg:tracking-[-0.03em]">{service.title}</span>
+                        <span className="mt-1 block text-white/80">{service.short}</span>
+                      </span>
+                      <Arrow />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="reveal text-giant leading-[1] font-semibold tracking-[-0.045em] text-balance">
+                {words.slice(0, -1).join(" ")} <span className="accent">{words.at(-1)}</span>
+              </h3>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  );
+}
+
+function BeforeAfter() {
+  const [active, setActive] = useState(0);
+  const item = comparisons[active];
+  return (
+    <section aria-labelledby="vergleich" className="page py-24 lg:px-10 lg:py-48">
+      <h2 id="vergleich" className="reveal text-giant leading-[1]">
+        Vorher und <span className="accent text-teal">nachher</span>
+      </h2>
+      <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <div className="reveal">
+          <ImageCompare
+            key={item.id}
+            before={{ src: `/images/vergleich/${item.id}-vorher.webp`, alt: item.before }}
+            after={{ src: `/images/vergleich/${item.id}-nachher.webp`, alt: item.after }}
+            label={`${item.title}: Vorher und Nachher vergleichen`}
+          />
+        </div>
+        <div>
+          <div className="border-t border-ink/25">
+            {comparisons.map(({ id, title, text }, i) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={i === active}
+                onClick={() => setActive(i)}
+                className="case block w-full cursor-pointer border-b border-ink/25 py-5 text-left lg:py-7"
+              >
+                <span className="block text-h2 leading-tight font-semibold tracking-[-0.035em]">{title}</span>
+                <span className="case-text">
+                  <span className="block overflow-hidden text-lg">{text}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-muted">
+            Symbolbilder, mit KI erstellt. Sie zeigen keine Patientinnen oder Patienten der Ordination. Wie ein Ergebnis
+            aussieht, ist bei jedem Menschen anders.
+          </p>
+        </div>
       </div>
-      <CtaLink href="/leistungen" className="mt-8 lg:mt-12">
-        Alle Leistungen
-      </CtaLink>
+    </section>
+  );
+}
+
+/** The portrait stands in front of the headline. */
+function Dentist() {
+  return (
+    <section aria-labelledby="zahnarzt" className="on-dark overflow-clip bg-teal text-white">
+      <div className="page relative pt-20 lg:px-10 lg:pt-28">
+        <h2 id="zahnarzt" className="slide-in text-center text-poster leading-[0.95] whitespace-nowrap">
+          Ihr <span className="accent">Zahnarzt</span>
+        </h2>
+        <div className="relative -mt-[3vw] grid grid-cols-1 items-end gap-8 lg:-mt-[5vw] lg:grid-cols-[minmax(0,1fr)_minmax(0,620px)_minmax(0,1fr)]">
+          <p className="order-2 text-h2 leading-tight font-semibold tracking-[-0.035em] lg:order-none lg:pb-20">{site.doctor}</p>
+          <img
+            src="/images/dr-ghazwan-aktaa.webp"
+            width={550}
+            height={427}
+            loading="lazy"
+            alt={`Porträt von ${site.doctor}`}
+            className="rise-in order-1 block h-auto w-full lg:order-none"
+          />
+          <div className="order-3 pb-16 lg:order-none lg:pb-20">
+            <p className="text-lg">
+              Kontrolle, Mundhygiene, Zahnspangen, Kronen und Prothesen, für alle Kassen und privat.
+            </p>
+            <a href="/ordination" className="link mt-4 inline-flex min-h-11 items-center text-lg font-semibold">
+              Ordination ansehen
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Only figures that are on Google or on this site. */
+function Figures() {
+  const rating = site.rating.value.toLocaleString("de-AT", { minimumFractionDigits: 1 });
+  const figures = [
+    { value: rating, label: "von 5 Sternen auf Google", size: "lg:size-[340px]" },
+    { value: `+${site.rating.count}`, label: "Google-Rezensionen", size: "lg:size-[400px] lg:translate-y-24" },
+    { value: String(services.length), label: "Behandlungen", size: "lg:size-[300px]" },
+  ];
+  return (
+    <section aria-labelledby="zahlen" className="on-dark relative overflow-clip bg-ink py-24 text-white lg:py-40">
+      <svg viewBox="0 0 1000 1000" fill="none" aria-hidden="true" className="orbit absolute top-1/4 left-1/2 w-[max(900px,86vw)] -translate-x-1/2">
+        <circle cx="500" cy="500" r="498" pathLength="1" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+      <div className="page relative lg:px-10">
+        <h2 id="zahlen" className="reveal text-center text-giant leading-[1]">
+          Die Ordination in <span className="accent">Zahlen</span>
+        </h2>
+        <dl className="mt-14 grid grid-cols-2 gap-3 sm:gap-6 lg:mt-20 lg:flex lg:items-center lg:justify-center lg:gap-0 lg:pb-24">
+          {figures.map(({ value, label, size }, i) => (
+            <div
+              key={label}
+              className={cn(
+                "bubble flex aspect-square flex-col items-center justify-center rounded-full px-3 text-center lg:px-6 text-ink lg:aspect-auto",
+                i === 1 ? "bg-coral-bright" : "bg-cream",
+                i === 2 && "max-lg:col-span-2 max-lg:mx-auto max-lg:w-1/2",
+                size,
+              )}
+              style={{ "--i": i } as CSSProperties}
+            >
+              <dt className="order-2 mt-2 max-w-[9em] text-sm leading-snug lg:max-w-none lg:text-base">{label}</dt>
+              <dd className="text-giant leading-none font-semibold tracking-[-0.05em] tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href={profileUrl} target="_blank" rel="noreferrer" className="link mx-auto mt-10 flex min-h-11 w-fit items-center text-lg font-semibold">
+          Rezensionen auf Google lesen
+        </a>
+      </div>
     </section>
   );
 }
 
 function Visit() {
-  const row = "border-t border-white/50 py-6";
   return (
-    <section aria-labelledby="besuch" className="on-dark bg-teal text-white">
-      <div className="page grid grid-cols-1 gap-12 py-5 lg:grid-cols-2 lg:gap-5">
-        <div className="flex flex-col justify-center pt-12 lg:py-24 lg:pr-16 lg:pl-5">
-          <h2 id="besuch" className="text-h2">
-            Ihr Besuch in der <span className="accent">Ordination</span>
-          </h2>
-          <dl className="mt-8 lg:mt-12">
-            <div className={row}>
-              <dt className="text-xl font-semibold">Termin</dt>
-              <dd className="mt-2 text-lg">Termine vergeben wir telefonisch unter {site.phone}.</dd>
-            </div>
-            <div className={row}>
-              <dt className="text-xl font-semibold">Kassen</dt>
-              <dd className="mt-2 text-lg">Wir behandeln Patientinnen und Patienten aller Kassen und auch privat.</dd>
-            </div>
-            <div className={row}>
-              <dt className="text-xl font-semibold">Öffnungszeiten</dt>
-              <dd className="mt-2 max-w-[24em] text-lg">
-                <Hours />
-              </dd>
-            </div>
-          </dl>
-          <a href="/ordination" className="link inline-flex min-h-11 items-center self-start text-lg font-semibold">
-            Ordination ansehen
-          </a>
+    <section aria-labelledby="besuch" className="page grid grid-cols-1 gap-12 py-24 lg:grid-cols-2 lg:gap-20 lg:px-10 lg:py-48">
+      <div>
+        <div className="lg:sticky lg:top-10">
+          <div className="unveil overflow-hidden rounded">
+            <img
+              src="/images/empfang.webp"
+              width={625}
+              height={750}
+              loading="lazy"
+              alt="Eingangsbereich der Ordination mit Blick auf den Empfang"
+              className="aspect-[5/6] w-full object-cover lg:aspect-auto lg:h-[calc(100svh-80px)]"
+            />
+          </div>
         </div>
-        <img
-          src="/images/empfang.webp"
-          width={625}
-          height={750}
-          loading="lazy"
-          alt="Eingangsbereich der Ordination mit Blick auf den Empfang"
-          className="aspect-[5/6] size-full rounded object-cover"
-        />
+      </div>
+      <div>
+        <h2 id="besuch" className="reveal text-giant leading-[1]">
+          So läuft Ihr <span className="accent text-teal">Besuch</span> ab
+        </h2>
+        <ol className="mt-10 lg:mt-20">
+          {visitSteps.map(({ title, text }, i) => (
+            <li key={title} className="reveal grid grid-cols-[56px_minmax(0,1fr)] border-t border-ink/25 py-8 lg:grid-cols-[96px_minmax(0,1fr)] lg:py-12">
+              <span aria-hidden="true" className="accent text-h2 leading-none text-teal">
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-2xl leading-tight font-semibold tracking-[-0.03em]">{title}</h3>
+                <p className="mt-3 text-lg">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <GlowCard className="reveal p-6 lg:p-8">
+          <h3 className="text-xl font-semibold">Öffnungszeiten</h3>
+          <Hours className="mt-3 text-lg" />
+        </GlowCard>
+        <CtaLink href="/kontakt" className="mt-8">
+          Termin vereinbaren
+        </CtaLink>
       </div>
     </section>
   );
@@ -158,7 +325,11 @@ export function Home() {
   return (
     <>
       <Hero />
+      <Statement />
       <Services />
+      <BeforeAfter />
+      <Dentist />
+      <Figures />
       <Visit />
     </>
   );

@@ -1,3 +1,5 @@
+/* Hallmark · v2.0.0 · genre: editorial · theme: the practice's own (cream, teal, espresso, coral; Open Sans, Playfair Display italic) · shape: stacked panels · signature: dark service panels and the before/after slider */
+/* The italic accent word in headings, and more than one scroll movement per page, are the client's own request. */
 @import "@fontsource-variable/open-sans/wght.css";
 @import "@fontsource-variable/playfair-display/wght-italic.css";
 @import "tailwindcss";
@@ -8,6 +10,8 @@
   --color-cream: #f6f2ec;
   --color-teal: #5c7a72;
   --color-ink: #2b2927;
+  --color-deep: #2c3d38;
+  --color-shade: rgb(43 41 39 / 0.5);
   --color-coral: #c87d64;
   --color-coral-bright: #ec9d84;
   --color-muted: #665f58;
@@ -30,6 +34,10 @@
   --text-h1: clamp(3.25rem, min(14.4vw, 17svh), 6rem);
   --text-h1-split: clamp(3.5rem, min(6.7vw, 13.5svh), 7rem);
 
+  --text-statement: clamp(2.25rem, 6vw, 6rem);
+  --text-giant: clamp(2.75rem, 7vw, 7.5rem);
+  --text-poster: clamp(3rem, 16.4vw, 15.5rem);
+
   --spacing: 4px;
   --radius: 24px;
 }
@@ -44,6 +52,10 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -66,6 +78,7 @@
     font-weight: 600;
     letter-spacing: -0.035em;
     line-height: 1.08;
+    text-wrap: balance;
   }
   :focus-visible {
     outline: 3px solid var(--color-ink);
@@ -103,6 +116,9 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  &:active {
+    scale: 0.98;
+  }
   &::before {
     content: "";
     position: absolute;
@@ -144,6 +160,9 @@
   font-weight: 700;
   white-space: nowrap;
   transition: background-color 0.2s;
+  &:active {
+    scale: 0.98;
+  }
   &:hover {
     background: var(--color-white);
   }
@@ -212,11 +231,171 @@
     }
   }
   &::backdrop {
-    background: rgb(43 41 39 / 0.5);
+    background: var(--color-shade);
   }
 }
 html:has(.menu[open]) {
   overflow: hidden;
+}
+
+.service-panel {
+  position: relative;
+  overflow: clip;
+  @media (width >= 64rem) and (height >= 700px) {
+    position: sticky;
+    top: 0;
+  }
+}
+.footer-cta .accent {
+  background: linear-gradient(var(--color-coral-bright) 0 0) 0 100% / 0 100% no-repeat text;
+  -webkit-text-fill-color: transparent;
+  background-color: var(--color-white);
+  transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.footer-cta:hover .accent {
+  background-size: 100% 100%;
+}
+.row-link svg {
+  flex-shrink: 0;
+  color: var(--color-coral-bright);
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.row-link:hover svg {
+  translate: 8px 0;
+}
+.case {
+  color: var(--color-muted);
+  transition: color 0.3s;
+  &:hover,
+  &[aria-pressed="true"] {
+    color: var(--color-ink);
+  }
+}
+.case-text {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+  [aria-pressed="true"] > & {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+.compare:has(input:focus-visible) {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Movement tied to scrolling. Without support, or with reduced motion, everything simply stands still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal,
+    .reveal-card,
+    .drift,
+    .slide-in,
+    .rise-in,
+    .unveil,
+    .bubble,
+    .orbit circle {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .reveal {
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      animation-range: entry 0% cover 28%;
+    }
+    /* Link targets: no movement, so jumping to one lands exactly. */
+    .reveal-card {
+      animation-name: fade;
+      animation-range: entry 0% entry 70%;
+    }
+    .statement {
+      view-timeline: --statement;
+      & > span {
+        animation: fill linear both;
+        animation-timeline: --statement;
+        animation-range: cover calc(24% + var(--at) * 34%) cover calc(31% + var(--at) * 34%);
+      }
+    }
+    .drift {
+      animation-name: drift;
+      animation-range: cover;
+    }
+    .slide-in {
+      animation-name: slide-in;
+      animation-range: entry 0% cover 42%;
+    }
+    .rise-in {
+      animation-name: rise-in;
+      animation-range: entry 0% entry 90%;
+    }
+    .unveil {
+      animation-name: unveil;
+      animation-range: entry 0% cover 40%;
+    }
+    .bubble {
+      animation-name: bubble;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      animation-range: entry calc(var(--i) * 12%) cover calc(30% + var(--i) * 6%);
+    }
+    .orbit {
+      view-timeline: --orbit;
+      & circle {
+        stroke-dasharray: 1;
+        animation-name: draw;
+        animation-timeline: --orbit;
+        animation-range: entry 10% cover 60%;
+      }
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(64px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fill {
+  from {
+    opacity: 0.16;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(-13.7%);
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(28%);
+  }
+}
+@keyframes rise-in {
+  from {
+    transform: translateY(45%);
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(22% 22% 22% 22% round 24px);
+  }
+}
+@keyframes bubble {
+  from {
+    opacity: 0;
+    scale: 0.55;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 
 /* Portrait in the hero: rises from the bottom edge. */

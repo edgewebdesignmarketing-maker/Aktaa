@@ -45,22 +45,26 @@ export function PracticePage() {
           Empfang und <span className="accent text-teal">Wartezimmer</span>
         </h2>
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-16">
-          <img
+          <div className="unveil overflow-hidden rounded">
+            <img
             src="/images/empfang.webp"
             width={625}
             height={750}
             loading="lazy"
             alt="Eingangsbereich mit Garderobe, Sesseln und Blick auf den Empfang"
-            className="aspect-[5/6] size-full rounded object-cover"
+            className="aspect-[5/6] size-full object-cover"
           />
-          <img
+          </div>
+          <div className="unveil overflow-hidden rounded">
+            <img
             src="/images/wartezimmer.webp"
             width={765}
             height={900}
             loading="lazy"
             alt="Wartezimmer mit Fensterplätzen, Wasserspender und Bildschirm"
-            className="aspect-[5/6] size-full rounded object-cover"
+            className="aspect-[5/6] size-full object-cover"
           />
+          </div>
         </div>
         <GlowCard className="mt-5 grid grid-cols-1 gap-x-16 gap-y-4 p-5 sm:p-6 md:grid-cols-2 lg:p-8">
           <h3 className="text-xl font-semibold">Öffnungszeiten</h3>

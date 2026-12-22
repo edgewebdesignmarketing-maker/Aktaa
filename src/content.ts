@@ -5,18 +5,18 @@ export const nav = [
   { href: "/kontakt", label: "Kontakt" },
 ];
 
-export type Service = { id: string; title: string; short: string; text: string; onHome?: boolean };
+export type Service = { id: string; title: string; short: string; text: string };
 
-export const serviceGroups: { title: string; services: Service[] }[] = [
+export const serviceGroups: { title: string; image: string; services: Service[] }[] = [
   {
     title: "Vorsorge",
+    image: "/images/vorsorge.webp",
     services: [
       {
         id: "mundhygiene",
         title: "Mundhygiene",
         short: "Zahnstein und Beläge entfernen, auch dort, wo die Zahnbürste nicht hinkommt.",
         text: "Bei der professionellen Zahnreinigung werden Zahnstein und Beläge entfernt, auch zwischen den Zähnen und am Zahnfleischrand. Danach werden die Zähne poliert. Sie erfahren außerdem, welche Stellen Sie zu Hause besser putzen können.",
-        onHome: true,
       },
       {
         id: "fissurenversiegelung",
@@ -34,13 +34,13 @@ export const serviceGroups: { title: string; services: Service[] }[] = [
   },
   {
     title: "Zähne erhalten und ersetzen",
+    image: "/images/ersatz.webp",
     services: [
       {
         id: "wurzelbehandlung",
         title: "Wurzelbehandlung",
         short: "Einen entzündeten Zahn behandeln, statt ihn zu ziehen.",
         text: "Ist der Zahnnerv entzündet, kann eine Wurzelbehandlung den Zahn oft erhalten. Das entzündete Gewebe wird entfernt, die Wurzelkanäle werden gereinigt und dicht verschlossen. Die Behandlung erfolgt mit örtlicher Betäubung und braucht manchmal mehrere Termine.",
-        onHome: true,
       },
       {
         id: "weisheitszaehne",
@@ -53,33 +53,30 @@ export const serviceGroups: { title: string; services: Service[] }[] = [
         title: "Kronen und Brücken",
         short: "Fest sitzender Ersatz auf eigenen Zähnen oder Implantaten.",
         text: "Eine Krone schützt einen stark beschädigten Zahn, eine Brücke schließt eine Lücke. Beide werden auf eigenen Zähnen oder auf Implantaten befestigt und sitzen fest. Herausnehmen kann sie nur die Ordination.",
-        onHome: true,
       },
       {
         id: "zahnersatz",
         title: "Zahnersatz",
         short: "Prothesen und Teilprothesen, auch ohne sichtbare Metallklammern.",
         text: "Fehlen mehrere Zähne, hilft eine Teilprothese oder Vollprothese beim Kauen und Sprechen. Klammerfreie Teilprothesen kommen ohne sichtbare Metallklammern aus und sind eine Alternative zur Modellgussprothese.",
-        onHome: true,
       },
     ],
   },
   {
     title: "Stellung und Aussehen",
+    image: "/images/stellung.webp",
     services: [
       {
         id: "zahnspangen",
         title: "Zahnspangen",
         short: "Abnehmbare und festsitzende Spangen für schief stehende Zähne.",
         text: "Schief stehende Zähne lassen sich mit abnehmbaren oder festsitzenden Zahnspangen regulieren. Welche Spange passt, hängt von der Zahnstellung und vom Alter ab. Das klären Sie bei einer Untersuchung in der Ordination.",
-        onHome: true,
       },
       {
         id: "bleaching",
         title: "Bleaching",
         short: "Verfärbte Zähne in der Ordination aufhellen lassen.",
         text: "Beim Bleaching werden verfärbte Zähne in der Ordination aufgehellt. Vorher wird geprüft, ob Zähne und Zahnfleisch gesund sind. Füllungen und Kronen verändern ihre Farbe dabei nicht.",
-        onHome: true,
       },
       {
         id: "aesthetik",
@@ -110,4 +107,39 @@ export const faq = [
     q: "Was mache ich bei akuten Zahnschmerzen?",
     a: "Rufen Sie während der Öffnungszeiten an und sagen Sie gleich dazu, dass Sie Schmerzen haben. Außerhalb der Öffnungszeiten hilft der zahnärztliche Notdienst in Wien.",
   },
+];
+
+/** Generated pictures, not patients of the practice. The section says so next to them. */
+export const comparisons = [
+  {
+    id: "bleaching",
+    title: "Bleaching",
+    text: "Verfärbte Zähne werden in der Ordination aufgehellt.",
+    before: "Lächeln mit gelblich verfärbten Zähnen",
+    after: "Dasselbe Lächeln mit helleren Zähnen",
+  },
+  {
+    id: "zahnspangen",
+    title: "Zahnspange",
+    text: "Schief stehende Zähne werden nach und nach gerade gestellt.",
+    before: "Lächeln mit schief stehenden oberen Schneidezähnen",
+    after: "Dasselbe Lächeln mit gerade stehenden Zähnen",
+  },
+  {
+    id: "kronen-bruecken",
+    title: "Krone",
+    text: "Ein abgebrochener Zahn bekommt mit einer Krone wieder seine Form.",
+    before: "Lächeln mit einem abgebrochenen oberen Schneidezahn",
+    after: "Dasselbe Lächeln, der Zahn hat wieder seine volle Form",
+  },
+];
+
+export const visitSteps = [
+  {
+    title: "Anrufen",
+    text: "Sagen Sie am Telefon kurz, worum es geht. Wenn Sie Schmerzen haben, sagen Sie das bitte gleich dazu.",
+  },
+  { title: "Ankommen", text: "Bringen Sie Ihre e-card mit. Die Ordination liegt in der Wiedner Hauptstraße 64/2." },
+  { title: "Untersuchen", text: "Dr. Aktaa sieht sich Ihre Zähne an und bespricht mit Ihnen, was sinnvoll ist." },
+  { title: "Behandeln", text: "Manches ist in einem Termin erledigt, anderes braucht mehrere. Die nächsten Termine machen Sie gleich aus." },
 ];
