@@ -8,17 +8,18 @@ import { GlowCard } from "@/components/ui/spotlight-card";
 import { services } from "@/content";
 import { directionsUrl, site } from "@/site";
 
+/** Below lg the column wrappers dissolve, so photo and button can sit right under the headline. */
 function Hero() {
   return (
-    <div className="page grid gap-8 py-5 lg:min-h-svh lg:grid-cols-2 lg:gap-5">
-      <div className="flex flex-col gap-6 lg:pl-5">
+    <div className="page flex flex-col gap-5 py-4 sm:py-5 lg:grid lg:min-h-svh lg:grid-cols-2">
+      <div className="contents lg:flex lg:flex-col lg:gap-6 lg:pl-5">
         <header className="flex items-center justify-between gap-4">
           <LogoLink />
           <Menu path="/" />
         </header>
 
-        <div className="flex flex-1 flex-col items-center justify-center py-2 text-center">
-          <h1 className="text-h1 lg:text-h1-split">
+        <div className="contents text-center lg:flex lg:flex-1 lg:flex-col lg:items-center lg:justify-center lg:py-2">
+          <h1 className="self-center text-h1 lg:text-h1-split">
             <ShimmeringText
               text={site.h1}
               minOpacity={0.55}
@@ -27,29 +28,31 @@ function Hero() {
               wordClassName={(i) => (i > 1 ? "accent text-teal" : undefined)}
             />
           </h1>
-          <p className="mt-6 max-w-[30em] text-base text-balance sm:text-lg">
+          <p className="order-3 max-w-[30em] self-center text-base text-balance sm:text-lg lg:order-none lg:mt-6">
             Ihre Zahnarztordination im 4. Bezirk für Mundhygiene, Wurzelbehandlung, Zahnersatz, Zahnspangen und
             Bleaching. Alle Kassen und privat, auch am Samstag.
           </p>
-          <CtaLink href="/kontakt" className="mt-6 lg:mt-8">
+          <CtaLink href="/kontakt" className="order-2 self-center lg:order-none lg:mt-8">
             Termin vereinbaren
           </CtaLink>
         </div>
 
-        <GoogleRating />
+        <div className="order-4 lg:order-none">
+          <GoogleRating />
+        </div>
       </div>
 
-      <div className="flex flex-col gap-5">
-        <div className="relative min-h-[460px] flex-1 overflow-hidden rounded">
+      <div className="contents lg:flex lg:flex-col lg:gap-5">
+        <div className="relative order-1 h-[min(38svh,60vw)] min-h-[180px] overflow-hidden rounded lg:order-none lg:h-auto lg:min-h-[460px] lg:flex-1">
           <img
             src="/images/wartezimmer.webp"
             width={765}
             height={900}
             fetchPriority="high"
             alt="Wartezimmer der Ordination mit Sesseln am Fenster, Wasserspender und Pflanzen"
-            className="absolute inset-0 size-full object-cover object-top"
+            className="absolute inset-0 size-full object-cover object-[50%_25%] lg:object-top"
           />
-          <div className="rise absolute bottom-0 left-1/2 aspect-[550/427] h-[52%] -translate-x-1/2 max-sm:h-auto max-sm:w-[105%] xl:-left-[3%] xl:h-[47%] xl:translate-x-0">
+          <div className="rise absolute bottom-0 left-1/2 aspect-[550/427] h-[82%] -translate-x-1/2 lg:h-[52%] xl:-left-[3%] xl:h-[47%] xl:translate-x-0">
             <img
               src="/images/dr-ghazwan-aktaa.webp"
               width={550}
@@ -63,7 +66,7 @@ function Hero() {
             <AddressCard />
           </div>
         </div>
-        <div className="xl:hidden">
+        <div className="order-5 lg:order-none xl:hidden">
           <AddressCard />
         </div>
       </div>
@@ -76,7 +79,7 @@ function AddressCard() {
     <GlowCard>
       <a href={directionsUrl} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-4 rounded px-5 py-4">
         <span>
-          <span className="block leading-snug font-semibold whitespace-nowrap">
+          <span className="block leading-snug font-semibold min-[360px]:whitespace-nowrap">
             {site.street}
             <br />
             {site.postalCode} {site.city}
@@ -95,7 +98,7 @@ function Services() {
       <h2 id="leistungen" className="max-w-[14em] text-h2 text-balance">
         Zahnbehandlungen in <span className="accent text-teal">1040 Wien</span>
       </h2>
-      <div className="mt-8 grid gap-5 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-5 lg:mt-16 lg:grid-cols-3">
         {services
           .filter((service) => service.onHome)
           .map((service) => (
@@ -113,7 +116,7 @@ function Visit() {
   const row = "border-t border-white/50 py-6";
   return (
     <section aria-labelledby="besuch" className="on-dark bg-teal text-white">
-      <div className="page grid gap-12 py-5 lg:grid-cols-2 lg:gap-5">
+      <div className="page grid grid-cols-1 gap-12 py-5 lg:grid-cols-2 lg:gap-5">
         <div className="flex flex-col justify-center pt-12 lg:py-24 lg:pr-16 lg:pl-5">
           <h2 id="besuch" className="text-h2">
             Ihr Besuch in der <span className="accent">Ordination</span>

@@ -19,16 +19,16 @@ export function CallbackForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} method="post" className="grid gap-4">
-      <label className="grid gap-2">
+    <form onSubmit={handleSubmit} method="post" className="grid grid-cols-1 gap-4">
+      <label className="grid grid-cols-1 gap-2">
         Name
         <input className="field" name="Name" autoComplete="name" required />
       </label>
-      <label className="grid gap-2">
+      <label className="grid grid-cols-1 gap-2">
         Telefon
         <input className="field" name="Telefon" type="tel" autoComplete="tel" required />
       </label>
-      <label className="grid gap-2">
+      <label className="grid grid-cols-1 gap-2">
         Anliegen
         <select className="field" name="Anliegen" defaultValue="Kontrolle">
           <option>Kontrolle</option>
@@ -39,7 +39,7 @@ export function CallbackForm() {
           <option>Anderes</option>
         </select>
       </label>
-      <label className="grid gap-2">
+      <label className="grid grid-cols-1 gap-2">
         Wann sind Sie am besten erreichbar?
         <input className="field" name="Am besten erreichbar" placeholder="z. B. vormittags" />
       </label>

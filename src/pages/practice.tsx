@@ -11,7 +11,7 @@ export function PracticePage() {
         {site.doctor} behandelt im 4. Bezirk: von der Mundhygiene über Zahnspangen bis zu Kronen, Brücken und Prothesen.
       </PageIntro>
 
-      <section aria-label={site.doctor} className="page grid gap-5 lg:grid-cols-2">
+      <section aria-label={site.doctor} className="page grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div className="relative flex min-h-[340px] items-end justify-center overflow-hidden rounded bg-teal px-5 pt-12 lg:min-h-[560px]">
           <img
             src="/images/dr-ghazwan-aktaa.webp"
@@ -44,7 +44,7 @@ export function PracticePage() {
         <h2 id="raeume" className="text-h2 lg:px-5">
           Empfang und <span className="accent text-teal">Wartezimmer</span>
         </h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:mt-16">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-16">
           <img
             src="/images/empfang.webp"
             width={625}
@@ -62,7 +62,7 @@ export function PracticePage() {
             className="aspect-[5/6] size-full rounded object-cover"
           />
         </div>
-        <GlowCard className="mt-5 grid gap-x-16 gap-y-4 p-6 md:grid-cols-2 lg:p-8">
+        <GlowCard className="mt-5 grid grid-cols-1 gap-x-16 gap-y-4 p-5 sm:p-6 md:grid-cols-2 lg:p-8">
           <h3 className="text-xl font-semibold">Öffnungszeiten</h3>
           <Hours className="text-lg" />
         </GlowCard>

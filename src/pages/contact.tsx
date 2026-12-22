@@ -5,15 +5,15 @@ import { faq } from "@/content";
 import { directionsUrl, site } from "@/site";
 
 export function ContactPage() {
-  const card = "p-6 lg:p-8";
+  const card = "p-5 sm:p-6 lg:p-8";
   return (
     <>
       <PageIntro title="Termin vereinbaren in" accent="1040 Wien">
         Am schnellsten geht es am Telefon. Sie können auch um einen Rückruf bitten.
       </PageIntro>
 
-      <div className="page grid items-start gap-5 lg:grid-cols-2 lg:px-10">
-        <div className="grid gap-5">
+      <div className="page grid grid-cols-1 items-start gap-5 lg:grid-cols-2 lg:px-10">
+        <div className="grid grid-cols-1 gap-5">
           <GlowCard className={card}>
             <h2 className="text-xl font-semibold">Telefon</h2>
             <p className="mt-2 text-[clamp(2rem,4vw,3rem)] leading-tight font-semibold">{site.phone}</p>

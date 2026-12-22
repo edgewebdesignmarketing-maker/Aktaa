@@ -69,9 +69,9 @@ export function Menu({ path }: { path: string }) {
 
 function Footer() {
   return (
-    <footer className="on-dark bg-ink pb-24 text-white lg:pb-0">
-      <div className="page py-16 lg:px-10 lg:py-24">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
+    <footer className="on-dark bg-ink pb-20 text-white lg:pb-0">
+      <div className="page py-12 lg:px-10 lg:py-24">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div>
             <Logo onDark />
             <p className="mt-8 text-h2 leading-[1.08] font-semibold tracking-[-0.035em]">
@@ -96,7 +96,7 @@ function Footer() {
           </div>
           <nav aria-label="Fußzeile">
             <p className="text-xl font-semibold">Seiten</p>
-            <ul className="mt-2">
+            <ul className="mt-2 grid grid-cols-2 lg:grid-cols-1">
               {nav.map(({ href, label }) => (
                 <li key={href}>
                   <a href={href} className="inline-flex min-h-11 items-center underline-offset-6 hover:underline">
@@ -107,7 +107,7 @@ function Footer() {
             </ul>
           </nav>
         </div>
-        <div className="mt-16 flex flex-col gap-2 border-t border-white/25 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 lg:mt-16 border-t border-white/25 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>{site.name}</p>
           <p className="flex gap-6">
             {[
