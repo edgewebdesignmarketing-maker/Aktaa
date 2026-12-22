@@ -3,5 +3,6 @@ import App from "./App";
 import "./styles.css";
 
 const root = document.getElementById("root")!;
-if (root.firstElementChild) hydrateRoot(root, <App />);
-else createRoot(root).render(<App />);
+const app = <App path={window.location.pathname.replace(/(\.html|\/)$/, "") || "/"} />;
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

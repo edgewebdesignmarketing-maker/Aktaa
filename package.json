@@ -1,5 +1,5 @@
 {
-  "name": "ordination-aktaa-demo",
+  "name": "ordination-aktaa",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/open-sans": "^5.3.1",
     "@fontsource-variable/playfair-display": "^5.3.1",
-    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

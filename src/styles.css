@@ -1,4 +1,4 @@
-@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/open-sans/wght.css";
 @import "@fontsource-variable/playfair-display/wght-italic.css";
 @import "tailwindcss";
 
@@ -9,14 +9,15 @@
   --color-teal: #5c7a72;
   --color-ink: #2b2927;
   --color-coral: #c87d64;
-  --color-coral-light: #d6917a;
+  --color-coral-bright: #ec9d84;
   --color-muted: #665f58;
   --color-line: #ddd4c8;
   --color-white: #fffdfa;
   --color-panel: #3a3734;
+  --color-logo: #4896a3;
   --color-star: #fbbc04;
 
-  --font-sans: "Plus Jakarta Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Open Sans Variable", "Helvetica Neue", Arial, sans-serif;
   --font-accent: "Playfair Display Variable", Georgia, serif;
 
   --text-sm: 1rem;
@@ -24,7 +25,7 @@
   --text-lg: 1.25rem;
   --text-xl: 1.5rem;
   --text-2xl: 2rem;
-  --text-h2: clamp(2.5rem, 4.6vw, 4rem);
+  --text-h2: clamp(2.25rem, 4.2vw, 3.75rem);
   /* Follows the height too, so the hero also fits on low laptop screens. */
   --text-h1: clamp(3.25rem, 14.4vw, 6rem);
   --text-h1-split: clamp(3.5rem, min(6.7vw, 13.5svh), 7rem);
@@ -49,7 +50,6 @@
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.55;
-    word-spacing: 0.06em;
     -webkit-font-smoothing: antialiased;
   }
   h1,
@@ -57,7 +57,6 @@
     font-weight: 600;
     letter-spacing: -0.035em;
     line-height: 1.08;
-    word-spacing: 0.08em;
   }
   :focus-visible {
     outline: 3px solid var(--color-ink);
@@ -82,38 +81,103 @@
   letter-spacing: -0.02em;
 }
 
-/* Filled label with the arrow in an outlined tail. */
+/* Filled label with the arrow in an outlined tail. On hover the fill runs under the arrow. */
 @utility cta {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   min-height: 60px;
-  align-items: stretch;
+  align-items: center;
   border: 1px solid var(--color-coral);
   border-radius: 999px;
   font-size: var(--text-lg);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  & > span {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    padding-inline: 32px;
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -1px 58px -1px -1px;
     border-radius: 999px;
     background: var(--color-coral);
+    transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  & > span {
+    flex: 1;
+    padding-inline: 32px;
     color: var(--color-ink);
-    transition: background-color 0.15s;
+    text-align: center;
   }
   & > svg {
-    align-self: center;
     margin-inline: 16px 20px;
-    transition: translate 0.15s;
+    transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
   }
-  &:hover > span {
-    background: var(--color-coral-light);
+  &:hover::before {
+    right: -1px;
   }
   &:hover > svg {
+    color: var(--color-ink);
     translate: 4px 0;
+  }
+}
+
+@utility btn-call {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 32px;
+  border-radius: 999px;
+  background: var(--color-coral-bright);
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+  &:hover {
+    background: var(--color-white);
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Spotlight that follows the pointer. GlowCard sets --x and --y. */
+@utility glow {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  @media (hover: hover) {
+    background-image: radial-gradient(
+      260px 260px at calc(var(--x, -999) * 1px) calc(var(--y, -999) * 1px),
+      rgb(200 125 100 / 0.16),
+      transparent
+    );
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border: 2px solid transparent;
+      border-radius: inherit;
+      background: radial-gradient(
+          220px 220px at calc(var(--x, -999) * 1px) calc(var(--y, -999) * 1px),
+          var(--color-coral),
+          transparent
+        )
+        border-box;
+      mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
   }
 }
 
@@ -121,9 +185,34 @@
   width: 100%;
   min-height: 56px;
   padding: 12px 20px;
-  border: 1px solid rgb(255 253 250 / 0.45);
+  border: 1px solid #8a8178;
   border-radius: 16px;
-  background: var(--color-ink);
-  color: var(--color-white);
-  color-scheme: dark;
+  background: var(--color-cream);
+}
+
+.menu {
+  opacity: 0;
+  translate: 0 -12px;
+  transition: opacity 0.2s, translate 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+  &[open] {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -12px;
+    }
+  }
+  &::backdrop {
+    background: rgb(43 41 39 / 0.5);
+  }
+}
+html:has(.menu[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before {
+    transition: none !important;
+  }
 }

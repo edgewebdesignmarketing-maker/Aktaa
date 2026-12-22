@@ -1,3 +1,4 @@
+import { GlowCard } from "@/components/ui/spotlight-card";
 import { profileUrl, site } from "@/site";
 
 const STAR = "M10 1.500l2.630 5.330 5.880.850-4.250 4.150 1 5.850L10 14.920l-5.260 2.760 1-5.850L1.490 7.680l5.880-.850z";
@@ -36,24 +37,26 @@ export function GoogleRating() {
   const value = site.rating.value.toLocaleString("de-AT", { minimumFractionDigits: 1 });
 
   return (
-    <a
-      href={profileUrl}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`${value} von 5 Sternen, ${site.rating.count} Google-Rezensionen ansehen`}
-      className="grid grid-cols-[1fr_1.4fr_1.4fr] divide-x divide-line rounded border border-line py-4 text-center transition-colors hover:border-muted"
-    >
-      <span className="flex items-center justify-center">
-        <GoogleLogo />
-      </span>
-      <span className="flex flex-col items-center gap-1">
-        <span className="text-2xl leading-none font-semibold">{value}</span>
-        <Stars value={site.rating.value} />
-      </span>
-      <span className="flex flex-col items-center gap-1">
-        <span className="text-2xl leading-none font-semibold">{site.rating.count}</span>
-        <span className="text-sm leading-[22px] text-muted">Rezensionen</span>
-      </span>
-    </a>
+    <GlowCard>
+      <a
+        href={profileUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`${value} von 5 Sternen, über ${site.rating.count} Google-Rezensionen ansehen`}
+        className="grid grid-cols-[1fr_1.4fr_1.4fr] divide-x divide-line rounded py-4 text-center"
+      >
+        <span className="flex items-center justify-center">
+          <GoogleLogo />
+        </span>
+        <span className="flex flex-col items-center gap-1">
+          <span className="text-2xl leading-none font-semibold">{value}</span>
+          <Stars value={site.rating.value} />
+        </span>
+        <span className="flex flex-col items-center gap-1">
+          <span className="text-2xl leading-none font-semibold">+{site.rating.count}</span>
+          <span className="text-sm leading-[22px] text-muted">Rezensionen</span>
+        </span>
+      </a>
+    </GlowCard>
   );
 }

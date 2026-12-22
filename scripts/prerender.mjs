@@ -1,9 +1,16 @@
-// Writes the rendered page into dist/index.html so text and photo show before any JS runs.
+// Writes one static HTML file per page, so content shows and gets indexed without JavaScript.
 import { readFile, rm, writeFile } from "node:fs/promises";
 
-const { render } = await import("../.ssr/entry-server.js");
-const file = new URL("../dist/index.html", import.meta.url);
-const html = await readFile(file, "utf8");
-if (!html.includes("<!--app-->")) throw new Error("prerender marker missing in dist/index.html");
-await writeFile(file, html.replace("<!--app-->", () => render()));
+const { isLive, paths, render, sitemap } = await import("../.ssr/entry-server.js");
+const dist = new URL("../dist/", import.meta.url);
+const template = await readFile(new URL("index.html", dist), "utf8");
+for (const marker of ["<!--head-->", "<!--app-->"])
+  if (!template.includes(marker)) throw new Error(`${marker} missing in dist/index.html`);
+
+for (const path of [...paths, "/404"]) {
+  const { head, body } = render(path);
+  const html = template.replace("<!--head-->", () => head).replace("<!--app-->", () => body);
+  await writeFile(new URL(path === "/" ? "index.html" : `${path.slice(1)}.html`, dist), html);
+}
+if (isLive) await writeFile(new URL("sitemap.xml", dist), sitemap());
 await rm(new URL("../.ssr", import.meta.url), { recursive: true });
