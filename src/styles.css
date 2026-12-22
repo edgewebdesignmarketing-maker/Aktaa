@@ -1,62 +1,66 @@
-@import "@fontsource-variable/familjen-grotesk/wght.css";
-@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
 @import "tailwindcss";
 
-/* Re-skin here. The mesh reads the --color-mesh-* values too. */
+/* Re-skin here. */
 @theme static {
   --color-*: initial;
-  --color-ink: #10222e;
-  --color-slate: #4a5d69;
-  --color-line: #d3dde2;
-  --color-paper: #f6f8f8;
-  --color-white: #fdfefe;
-  --color-brand: #1d6a96;
-  --color-brand-dark: #16557a;
-  --color-mesh-1: #0a2a3e;
-  --color-mesh-2: #0f3e59;
-  --color-mesh-3: #175a80;
-  --color-mesh-4: #12495f;
+  --color-cream: #f6f2ec;
+  --color-teal: #5c7a72;
+  --color-ink: #2b2927;
+  --color-coral: #c87d64;
+  --color-coral-light: #d6917a;
+  --color-muted: #665f58;
+  --color-line: #ddd4c8;
+  --color-white: #fffdfa;
+  --color-panel: #3a3734;
   --color-star: #fbbc04;
 
-  --font-display: "Familjen Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "Hanken Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-accent: "Playfair Display Variable", Georgia, serif;
 
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
   --text-xl: 1.5rem;
   --text-2xl: 2rem;
-  --text-3xl: 2.5rem;
-  --text-4xl: 3.5rem;
-  --text-5xl: 4.5rem;
+  --text-h2: clamp(2.5rem, 4.6vw, 4rem);
+  /* Follows the height too, so the hero also fits on low laptop screens. */
+  --text-h1: clamp(3.25rem, 14.4vw, 6rem);
+  --text-h1-split: clamp(3.5rem, min(6.7vw, 13.5svh), 7rem);
 
   --spacing: 4px;
-  --radius: 6px;
-  --container-page: 1240px; /* 1200px grid + 2 x 20px margins */
+  --radius: 24px;
 }
 
 @layer base {
   html {
-    scroll-padding-top: 16px;
+    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
   body {
-    background: var(--color-paper);
+    background: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.55;
+    word-spacing: 0.06em;
     -webkit-font-smoothing: antialiased;
   }
   h1,
   h2 {
-    font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    word-spacing: 0.08em;
   }
   :focus-visible {
-    outline: 3px solid var(--color-brand);
+    outline: 3px solid var(--color-ink);
     outline-offset: 3px;
   }
   .on-dark :focus-visible {
@@ -66,39 +70,60 @@
 
 @utility page {
   width: 100%;
-  max-width: var(--container-page);
+  max-width: 1520px;
   margin-inline: auto;
   padding-inline: 20px;
 }
 
-@utility btn {
+@utility accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Filled label with the arrow in an outlined tail. */
+@utility cta {
   display: inline-flex;
-  min-height: 56px;
-  align-items: center;
-  justify-content: center;
-  padding-inline: 24px;
-  border: 1px solid var(--color-white);
-  border-radius: var(--radius);
+  min-height: 60px;
+  align-items: stretch;
+  border: 1px solid var(--color-coral);
+  border-radius: 999px;
   font-size: var(--text-lg);
   font-weight: 600;
   white-space: nowrap;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
-}
-
-@utility btn-solid {
-  background: var(--color-white);
-  color: var(--color-mesh-1);
-  &:hover {
-    background: var(--color-line);
-    border-color: var(--color-line);
+  cursor: pointer;
+  & > span {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 32px;
+    border-radius: 999px;
+    background: var(--color-coral);
+    color: var(--color-ink);
+    transition: background-color 0.15s;
+  }
+  & > svg {
+    align-self: center;
+    margin-inline: 16px 20px;
+    transition: translate 0.15s;
+  }
+  &:hover > span {
+    background: var(--color-coral-light);
+  }
+  &:hover > svg {
+    translate: 4px 0;
   }
 }
 
-@utility btn-outline {
-  border-color: rgb(253 254 254 / 0.5);
+@utility field {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 20px;
+  border: 1px solid rgb(255 253 250 / 0.45);
+  border-radius: 16px;
+  background: var(--color-ink);
   color: var(--color-white);
-  &:hover {
-    border-color: var(--color-white);
-    background: rgb(253 254 254 / 0.1);
-  }
+  color-scheme: dark;
 }

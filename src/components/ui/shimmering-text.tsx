@@ -5,7 +5,7 @@
  *
  * Changed for use in a headline: words never break in the middle, `minOpacity`
  * keeps the text readable throughout, `rest` sets the pause between sweeps, and
- * the text is not a live region.
+ * the text is not a live region. `wordClassName` styles single words.
  */
 
 import { motion, useInView, useReducedMotion } from "motion/react";
@@ -37,6 +37,8 @@ export type ShimmeringTextProps = Omit<React.ComponentProps<"span">, "children">
   /** Lift each character slightly. @default true */
   wave?: boolean;
   paused?: boolean;
+  /** Extra classes per word, for example to accent part of a headline. */
+  wordClassName?: (index: number) => string | undefined;
 };
 
 export function ShimmeringText({
@@ -47,6 +49,7 @@ export function ShimmeringText({
   minOpacity = 0.32,
   wave = true,
   paused = false,
+  wordClassName,
   className,
   ...props
 }: ShimmeringTextProps) {
@@ -66,7 +69,7 @@ export function ShimmeringText({
         {words.map((chars, w) => (
           <React.Fragment key={w}>
             {w > 0 && " "}
-            <span className="inline-block whitespace-nowrap">
+            <span className={cn("inline-block whitespace-nowrap", wordClassName?.(w))}>
               {chars.map((char, c) => {
                 const delay = index++ * stagger;
                 return (

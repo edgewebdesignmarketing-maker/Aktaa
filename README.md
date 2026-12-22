@@ -10,7 +10,7 @@ npm run build   # static site in dist/
 
 - `src/site.ts`: name, address, phone, rating, page title, structured data
 - `src/styles.css`: colours, fonts, type and spacing tokens
-- `src/components/ui/`: mesh background and shimmering headline
-- `public/images/`: portrait
+- `src/components/ui/`: shimmering headline
+- `public/images/`: photos of the practice
 
-Before going live: fill the `[...]` placeholders and remove the `noindex` line in `index.html`.
+Before going live: fill the `[...]` placeholders and remove the `noindex` line in `index.html`. Connect the appointment form in `src/components/appointment-form.tsx`; it does not send anything yet.

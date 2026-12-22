@@ -3,7 +3,7 @@ export const site = {
   name: "Ordination Dr. Aktaa Ghazwan",
   /** Non-breaking spaces keep the name on one line. */
   doctor: "Dr.\u00a0Aktaa\u00a0Ghazwan",
-  h1: ["Zahnarzt in", "Wien Wieden"],
+  h1: "Zahnarzt in Wien Wieden",
   street: "Wiedner Hauptstraße 64",
   postalCode: "1040",
   city: "Wien",
