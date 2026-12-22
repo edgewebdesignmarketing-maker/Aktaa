@@ -1,0 +1,104 @@
+@import "@fontsource-variable/familjen-grotesk/wght.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "tailwindcss";
+
+/* Re-skin here. The mesh reads the --color-mesh-* values too. */
+@theme static {
+  --color-*: initial;
+  --color-ink: #10222e;
+  --color-slate: #4a5d69;
+  --color-line: #d3dde2;
+  --color-paper: #f6f8f8;
+  --color-white: #fdfefe;
+  --color-brand: #1d6a96;
+  --color-brand-dark: #16557a;
+  --color-mesh-1: #0a2a3e;
+  --color-mesh-2: #0f3e59;
+  --color-mesh-3: #175a80;
+  --color-mesh-4: #12495f;
+  --color-star: #fbbc04;
+
+  --font-display: "Familjen Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.5rem;
+  --text-5xl: 4.5rem;
+
+  --spacing: 4px;
+  --radius: 6px;
+  --container-page: 1240px; /* 1200px grid + 2 x 20px margins */
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-white);
+  }
+}
+
+@utility page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 24px;
+  border: 1px solid var(--color-white);
+  border-radius: var(--radius);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+@utility btn-solid {
+  background: var(--color-white);
+  color: var(--color-mesh-1);
+  &:hover {
+    background: var(--color-line);
+    border-color: var(--color-line);
+  }
+}
+
+@utility btn-outline {
+  border-color: rgb(253 254 254 / 0.5);
+  color: var(--color-white);
+  &:hover {
+    border-color: var(--color-white);
+    background: rgb(253 254 254 / 0.1);
+  }
+}
